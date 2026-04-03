@@ -1,131 +1,103 @@
 "use client";
 
-import z from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
-
 import { Section } from "@/components/common/Section";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { useForm, Controller } from "react-hook-form";
 import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea } from "@/components/ui/input-group";
-import { Send } from "lucide-react";
-import { toast } from "sonner";
+import z from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 const formSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Invalid email address." }),
-  subject: z.string().min(5, { message: "Subject must be at least 5 characters." }),
-  message: z.string().min(10, { message: "Message must be at least 10 characters." }).max(500, { message: "Message must be at most 500 characters." }),
+  name: z.string().min(2),
+  email: z.string().email(),
+  subject: z.string().min(5),
+  message: z.string().min(10).max(500),
 });
 
 type FormData = z.infer<typeof formSchema>;
 
-export function ContactForm() {
+export function ContactHero() {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
+    defaultValues: { name: "", email: "", subject: "", message: "" },
   });
 
-  const onSubmit = async (data: FormData) => {
-    console.log("Form submitted:", data);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    toast.success("Sent successfully!");
-    form.reset();
-  };
-
   return (
-    <Section className="min-h-screen">
-      <div className="grid lg:grid-cols-2 lg:gap-24 gap-12 items-center">
-        {/* Left side: Form */}
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>Contact Me</CardTitle>
-            <CardDescription>
-              Fill out the form below to send me a message.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form id="contact-form" onSubmit={form.handleSubmit(onSubmit)}>
-              <FieldGroup>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Controller
-                    name="name"
-                    control={form.control}
-                    render={({ field, fieldState }) => (
-                      <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="name">Name</FieldLabel>
-                        <Input {...field} id="name" aria-invalid={fieldState.invalid} placeholder="John Doe" autoComplete="name" />
-                        {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                      </Field>
-                    )}
-                  />
-                  <Controller
-                    name="email"
-                    control={form.control}
-                    render={({ field, fieldState }) => (
-                      <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="email">Email</FieldLabel>
-                        <Input {...field} id="email" type="email" aria-invalid={fieldState.invalid} placeholder="john@example.com" autoComplete="email" />
-                        {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                      </Field>
-                    )}
-                  />
-                </div>
+    <Section className="flex justify-center items-center min-h-[calc(100vh-4rem)] bg-background">
+      {/* Main Cart / Box */}
+      <div className="bg-card py-12 px-8 flex flex-col lg:flex-row items-center gap-10 max-w-6xl w-full">
+        
+        {/* Left: Form */}
+        <div className="flex-1 flex justify-center">
+          <Card className="bg-white w-full max-w-md">
+            <CardHeader>
+              <CardTitle>Contact Me</CardTitle>
+              <CardDescription>
+                Fill out the form below to send me a message.
+              </CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <form
+                action="https://formspree.io/f/xkopqrwz"
+                method="POST"
+                className="space-y-4"
+              >
+                <Controller
+                  name="name"
+                  control={form.control}
+                  render={({ field }) => (
+                    <Input {...field} name="name" placeholder="Name" />
+                  )}
+                />
+
+                <Controller
+                  name="email"
+                  control={form.control}
+                  render={({ field }) => (
+                    <Input {...field} name="email" type="email" placeholder="Email" />
+                  )}
+                />
 
                 <Controller
                   name="subject"
                   control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="subject">Subject</FieldLabel>
-                      <Input {...field} id="subject" aria-invalid={fieldState.invalid} placeholder="Project Inquiry" />
-                      {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                    </Field>
+                  render={({ field }) => (
+                    <Input {...field} name="subject" placeholder="Subject" />
                   )}
                 />
 
                 <Controller
                   name="message"
                   control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="message">Message</FieldLabel>
-                      <InputGroup>
-                        <InputGroupTextarea {...field} id="message" placeholder="Tell me about your project..." rows={6} className="min-h-24 resize-none" aria-invalid={fieldState.invalid} />
-                        <InputGroupAddon align="block-end">
-                          <InputGroupText className="tabular-nums">{field.value.length}/500 characters</InputGroupText>
-                        </InputGroupAddon>
-                      </InputGroup>
-                      {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                    </Field>
+                  render={({ field }) => (
+                    <Input {...field} name="message" placeholder="Message" />
                   )}
                 />
-              </FieldGroup>
-            </form>
-          </CardContent>
-          <CardFooter>
-            <Button type="submit" form="contact-form" className="w-full" size="lg" disabled={form.formState.isSubmitting}>
-              {form.formState.isSubmitting ? "Sending..." : "Send Message"}
-            </Button>
-          </CardFooter>
-        </Card>
 
-        {/* Right side: Info */}
-        <div className="space-y-6">
-          <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+                <Button
+                  type="submit"
+                  className="w-full mt-4 bg-[#324E66] text-white hover:bg-[#5F7B94] transition-colors duration-300"
+                  size="lg"
+                >
+                  Send Message
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Right: Text Info */}
+        <div className="flex-1 flex flex-col justify-center items-center text-center space-y-6">
+          <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl text-card-foreground">
             Let's Work Together
           </h1>
-          <p className="text-muted-foreground md:text-xl/relaxed">
+          <p className="text-card-foreground md:text-lg lg:text-base xl:text-lg max-w-sm">
             Have a project in mind or just want to chat? Fill out the form or reach out directly. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
           </p>
         </div>
+
       </div>
     </Section>
   );

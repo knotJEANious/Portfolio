@@ -1,11 +1,11 @@
 import { AboutHero } from "@/components/features/about/AboutHero";
-import { Experience } from "@/components/features/about/Experience";
+import { Education } from "@/components/features/about/Education";
 
 export default function AboutPage() {
   return (
     <>
       <AboutHero />
-      <Experience />
+      <Education />
     </>
   );
 }

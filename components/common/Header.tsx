@@ -16,8 +16,8 @@ export function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
-      <div className="relative z-10 container mx-auto flex h-14 items-center justify-between gap-4 bg-background px-4 sm:px-6">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-[#F7F4F3]">
+      <div className="relative z-10 container mx-auto flex h-14 items-center justify-between gap-4 px-4 sm:px-6 bg-[#F7F4F3]">
         <Link href="/" className="font-bold text-2xl text-foreground shrink-0">
           CARTALABA
         </Link>
@@ -58,7 +58,7 @@ export function Header() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden relative z-10 border-t border-border bg-background">
+        <div className="md:hidden relative z-10 border-t border-border bg-[#F7F4F3]">
           <nav className="container mx-auto px-4 py-4">
             <ul className="flex flex-col gap-1">
               {navLinks.map(({ href, label }) => (

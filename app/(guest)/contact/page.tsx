@@ -1,7 +1,5 @@
-import { ContactForm } from "@/components/features/contact/ContactForm";
+import { ContactHero } from "@/components/features/contact/ContactForm";
 
 export default function ContactPage() {
-	return (
-		<ContactForm />
-	);
+  return <ContactHero />;
 }
